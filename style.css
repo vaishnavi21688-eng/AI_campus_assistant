@@ -1,0 +1,28 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+    background-color: #f2f6ff;
+}
+
+h1 {
+    color: #1a237e;
+}
+
+input {
+    width: 300px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#answer {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
