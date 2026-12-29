@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 500px;
+            max-width: 90%;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 15px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Face Attendance</h1>
+
+    <p>Click the button to start face recognition.</p>
+
+    <button onclick="startFaceRecognition()">
+        Start Face Recognition
+    </button>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+function startFaceRecognition() {
+
+    document.getElementById("message").innerText =
+        "Face recognition started. Please look at the camera.";
+
+    fetch("/face-attendance", {
+        method: "POST"
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("message").innerText = data;
+    })
+    .catch(error => {
+        document.getElementById("message").innerText =
+            "Unable to start face recognition.";
+    });
+}
+</script>
+<a href="/" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#e0e0e0; color:black; text-decoration:none; border-radius:6px;">
+    🏠 Home
+</a>
+</body>
+</html>
