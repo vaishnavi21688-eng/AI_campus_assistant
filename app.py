@@ -5,6 +5,33 @@ import os
 from datetime import datetime
 
 app = Flask(__name__)
+def init_db():
+    conn = sqlite3.connect("campus.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            roll_number TEXT,
+            department TEXT
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS attendance (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            roll_number TEXT,
+            date TEXT,
+            time TEXT,
+            status TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+init_db()
 
 
 # ---------------- HOME ----------------
