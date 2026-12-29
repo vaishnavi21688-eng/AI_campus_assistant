@@ -362,5 +362,3 @@ def face_attendance():
         return f"Student {recognized_roll} recognized. Attendance marked successfully!"
 
     return "Face not recognized."
-    if __name__ == "__main__":
-    app.run(debug=True)
