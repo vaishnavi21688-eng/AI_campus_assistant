@@ -1,28 +1,167 @@
-body {
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eaf4ff;
+    color: #0b1f3a;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: #0b1f3a;
+    color: white;
+    padding: 28px;
     text-align: center;
-    margin-top: 80px;
-    background-color: #f2f6ff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-h1 {
-    color: #1a237e;
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
 }
 
-input {
-    width: 300px;
-    padding: 12px;
+.header p {
     font-size: 16px;
 }
 
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Chat Box */
+.chat-box {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.chat-box h2 {
+    color: #0b1f3a;
+    margin-bottom: 15px;
+}
+
+/* Input */
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #b8cbe0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #0b1f3a;
+}
+
+/* Buttons */
 button {
+    background: #0b1f3a;
+    color: white;
+    border: none;
     padding: 12px 20px;
-    font-size: 16px;
+    border-radius: 8px;
     cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
 }
 
-#answer {
-    margin-top: 25px;
-    font-size: 18px;
-    font-weight: bold;
+button:hover {
+    background: #163b66;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.card h2 {
+    color: #0b1f3a;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #334e68;
+    margin-bottom: 15px;
+}
+
+.card a {
+    display: inline-block;
+    background: #0b1f3a;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.card a:hover {
+    background: #163b66;
+}
+
+/* Answer */
+.answer {
+    margin-top: 15px;
+    padding: 12px;
+    background: #eaf4ff;
+    border-radius: 8px;
+    color: #0b1f3a;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #d5e2ef;
+    text-align: center;
+}
+
+th {
+    background: #0b1f3a;
+    color: white;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
 }
