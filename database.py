@@ -3,6 +3,7 @@ import sqlite3
 conn = sqlite3.connect("campus.db")
 cursor = conn.cursor()
 
+# Campus Information
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS campus_info (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,16 +34,21 @@ cursor.executemany(
     data
 )
 
-conn.commit()
 
+# Students
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     roll_number TEXT NOT NULL,
-    department TEXT NOT NULL
+    department TEXT NOT NULL,
+    username TEXT,
+    password TEXT
 )
 """)
+
+
+# Attendance
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS attendance (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,7 +58,8 @@ CREATE TABLE IF NOT EXISTS attendance (
     status TEXT NOT NULL
 )
 """)
+
 conn.commit()
 conn.close()
 
-print("Campus information added successfully!")
+print("Database setup completed successfully!")
