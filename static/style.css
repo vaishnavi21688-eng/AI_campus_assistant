@@ -13,36 +13,87 @@ body {
 
 /* Header */
 .header {
-    background: #0b1f3a;
+    background: #061b41;
     color: white;
-    padding: 28px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-.header h1 {
-    font-size: 28px;
-    margin-bottom: 8px;
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.header p {
-    font-size: 16px;
+.logo {
+    font-size: 48px;
 }
 
-/* Main Container */
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
+.logo-area h1 {
+    font-size: 25px;
+    line-height: 1.1;
 }
 
-/* Chat Box */
+.nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 20px;
+}
+
+.nav a:hover {
+    background: #174ea6;
+}
+
+/* Welcome section */
+.hero {
+    min-height: 300px;
+    padding: 45px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    background: #d9edff;
+}
+
+.robot {
+    font-size: 130px;
+}
+
+.welcome h2 {
+    font-size: 32px;
+    color: #163b66;
+}
+
+.welcome h1 {
+    font-size: 44px;
+    color: #0b1f3a;
+    margin: 8px 0 15px;
+}
+
+.welcome p {
+    font-size: 18px;
+    color: #234d78;
+}
+
+/* Chat */
 .chat-box {
-    background: white;
+    width: 90%;
+    max-width: 1000px;
+    margin: 25px auto;
     padding: 25px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .chat-box h2 {
@@ -50,118 +101,128 @@ body {
     margin-bottom: 15px;
 }
 
-/* Input */
-input,
-select {
+input {
     width: 100%;
-    padding: 13px;
-    margin: 8px 0 15px;
+    padding: 14px;
     border: 1px solid #b8cbe0;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
 }
 
-input:focus,
-select:focus {
-    border-color: #0b1f3a;
-}
-
-/* Buttons */
 button {
     background: #0b1f3a;
     color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 15px;
     margin: 5px;
 }
 
 button:hover {
-    background: #163b66;
+    background: #174ea6;
+}
+
+.answer {
+    margin-top: 15px;
+    padding: 14px;
+    background: #eaf4ff;
+    border-radius: 10px;
 }
 
 /* Cards */
 .cards {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
 .card {
     background: white;
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    padding: 25px 18px;
+    border-radius: 18px;
     text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #c9e2f8;
+}
+
+.card-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
 }
 
 .card h2 {
     color: #0b1f3a;
-    margin-bottom: 12px;
+    font-size: 21px;
+    margin-bottom: 10px;
 }
 
 .card p {
-    color: #334e68;
-    margin-bottom: 15px;
+    color: #40566d;
+    min-height: 45px;
+    margin-bottom: 18px;
 }
 
 .card a {
     display: inline-block;
     background: #0b1f3a;
     color: white;
-    padding: 10px 16px;
-    border-radius: 8px;
     text-decoration: none;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
 }
 
 .card a:hover {
-    background: #163b66;
+    background: #174ea6;
 }
 
-/* Answer */
-.answer {
-    margin-top: 15px;
-    padding: 12px;
-    background: #eaf4ff;
-    border-radius: 8px;
-    color: #0b1f3a;
-}
-
-/* Tables */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    background: white;
-}
-
-th,
-td {
-    padding: 12px;
-    border-bottom: 1px solid #d5e2ef;
-    text-align: center;
-}
-
-th {
-    background: #0b1f3a;
+/* Footer */
+.footer {
+    margin-top: 40px;
+    padding: 25px;
+    background: #061b41;
     color: white;
+    text-align: center;
+    font-size: 17px;
 }
 
 /* Mobile */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
 @media (max-width: 600px) {
-    .header h1 {
-        font-size: 22px;
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .container {
-        width: 94%;
+    .welcome h1 {
+        font-size: 32px;
     }
 
-    button {
-        width: 100%;
-        margin: 5px 0;
+    .robot {
+        font-size: 90px;
+    }
+
+    .nav {
+        justify-content: center;
     }
 }
