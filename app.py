@@ -1,37 +1,42 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 import sqlite3
 import cv2
 import os
 from datetime import datetime
 
 app = Flask(__name__)
-def init_db():
-    conn = sqlite3.connect("campus.db")
-    cursor = conn.cursor()
+app.secret_key = "smart-campus-secret-key"
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS students (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT,
-            roll_number TEXT,
-            department TEXT
+
+# ---------------- STUDENT LOGIN ----------------
+
+@app.route("/student-login", methods=["GET", "POST"])
+def student_login():
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        password = request.form["password"]
+
+        conn = sqlite3.connect("campus.db")
+        cursor = conn.cursor()
+
+        cursor.execute(
+            "SELECT * FROM students WHERE username = ? AND password = ?",
+            (username, password)
         )
-    """)
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS attendance (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            roll_number TEXT,
-            date TEXT,
-            time TEXT,
-            status TEXT
-        )
-    """)
+        student = cursor.fetchone()
 
-    conn.commit()
-    conn.close()
+        conn.close()
 
-init_db()
+        if student:
+            session["student_id"] = student[0]
+            return "Student Login Successful!"
+
+        return "Invalid Register Number or Password."
+
+    return render_template("student_login.html")
 
 
 # ---------------- HOME ----------------
@@ -39,6 +44,10 @@ init_db()
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+# ---------------- ABOUT ----------------
+
 @app.route("/about")
 def about():
     return render_template("about.html")
@@ -59,7 +68,11 @@ def register():
         cursor = conn.cursor()
 
         cursor.execute(
-            "INSERT INTO students (name, roll_number, department) VALUES (?, ?, ?)",
+            """
+            INSERT INTO students
+            (name, roll_number, department)
+            VALUES (?, ?, ?)
+            """,
             (name, roll, department)
         )
 
@@ -240,7 +253,10 @@ def capture_face():
         if not success:
             break
 
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(
+            frame,
+            cv2.COLOR_BGR2GRAY
+        )
 
         faces = face_cascade.detectMultiScale(
             gray,
@@ -252,7 +268,10 @@ def capture_face():
 
             face = gray[y:y+h, x:x+w]
 
-            face = cv2.resize(face, (100, 100))
+            face = cv2.resize(
+                face,
+                (100, 100)
+            )
 
             cv2.imwrite(
                 f"faces/{roll}.jpg",
@@ -262,7 +281,10 @@ def capture_face():
             saved = True
             break
 
-        cv2.imshow("Face Capture - Press Q to close", frame)
+        cv2.imshow(
+            "Face Capture - Press Q to close",
+            frame
+        )
 
         if saved:
             break
@@ -277,7 +299,9 @@ def capture_face():
         return f"Face saved successfully for Roll Number {roll}"
 
     return "Face capture cancelled."
-    # ---------------- FACE ATTENDANCE ----------------
+
+
+# ---------------- FACE ATTENDANCE ----------------
 
 @app.route("/face-attendance", methods=["POST"])
 def face_attendance():
@@ -298,15 +322,26 @@ def face_attendance():
 
         if filename.endswith(".jpg"):
 
-            roll = filename.replace(".jpg", "")
+            roll = filename.replace(
+                ".jpg",
+                ""
+            )
 
             saved_face = cv2.imread(
-                os.path.join("faces", filename),
+                os.path.join(
+                    "faces",
+                    filename
+                ),
                 cv2.IMREAD_GRAYSCALE
             )
 
             if saved_face is not None:
-                saved_face = cv2.resize(saved_face, (100, 100))
+
+                saved_face = cv2.resize(
+                    saved_face,
+                    (100, 100)
+                )
+
                 registered_faces[roll] = saved_face
 
     recognized_roll = None
@@ -318,7 +353,10 @@ def face_attendance():
         if not success:
             break
 
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(
+            frame,
+            cv2.COLOR_BGR2GRAY
+        )
 
         faces = face_cascade.detectMultiScale(
             gray,
@@ -329,7 +367,11 @@ def face_attendance():
         for (x, y, w, h) in faces:
 
             current_face = gray[y:y+h, x:x+w]
-            current_face = cv2.resize(current_face, (100, 100))
+
+            current_face = cv2.resize(
+                current_face,
+                (100, 100)
+            )
 
             best_score = 999999
             best_roll = None
@@ -354,7 +396,10 @@ def face_attendance():
         if recognized_roll:
             break
 
-        cv2.imshow("Face Attendance - Press Q to close", frame)
+        cv2.imshow(
+            "Face Attendance - Press Q to close",
+            frame
+        )
 
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
@@ -386,6 +431,9 @@ def face_attendance():
         conn.commit()
         conn.close()
 
-        return f"Student {recognized_roll} recognized. Attendance marked successfully!"
+        return (
+            f"Student {recognized_roll} recognized. "
+            "Attendance marked successfully!"
+        )
 
     return "Face not recognized."
