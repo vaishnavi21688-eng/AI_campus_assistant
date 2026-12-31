@@ -1,76 +1,82 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Face Attendance</title>
+    <title>About Project</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #222;
+            color: white;
             text-align: center;
-            background-color: #f4f6f8;
-            padding: 30px;
+            padding: 25px;
         }
 
         .container {
-            width: 500px;
+            width: 800px;
             max-width: 90%;
-            margin: auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
+            margin: 30px auto;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
             box-shadow: 0 0 10px #ccc;
         }
 
-        button {
-            padding: 12px 25px;
-            margin: 15px;
-            cursor: pointer;
+        h2 {
+            margin-top: 0;
         }
 
-        #message {
-            margin-top: 20px;
-            font-size: 18px;
+        li {
+            margin: 10px 0;
+        }
+
+        .home {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e0e0e0;
+            color: black;
+            text-decoration: none;
+            border-radius: 6px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
-
-    <h1>Face Attendance</h1>
-
-    <p>Click the button to start face recognition.</p>
-
-    <button onclick="startFaceRecognition()">
-        Start Face Recognition
-    </button>
-
-    <div id="message"></div>
-
+<div class="header">
+    <h1>AI Powered Smart Campus Assistant</h1>
+    <p>About Our Project</p>
 </div>
 
-<script>
-function startFaceRecognition() {
+<div class="container">
 
-    document.getElementById("message").innerText =
-        "Face recognition started. Please look at the camera.";
+    <div class="box">
+        <h2>📌 Project Overview</h2>
 
-    fetch("/face-attendance", {
-        method: "POST"
-    })
-    .then(response => response.text())
-    .then(data => {
-        document.getElementById("message").innerText = data;
-    })
-    .catch(error => {
-        document.getElementById("message").innerText =
-            "Unable to start face recognition.";
-    });
-}
-</script>
-<a href="/" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#e0e0e0; color:black; text-decoration:none; border-radius:6px;">
-    🏠 Home
-</a>
-</body>
-</html>
+        <p>
+            AI Powered Smart Campus Assistant is a smart college
+            assistance system designed to provide campus information
+            and automate student attendance using technology.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>🎯 Objectives</h2>
+
+        <ul>
+            <li>Provide quick campus information.</li>
+            <li>Answer student queries using an assistant.</li>
+            <li>Provide voice input support.</li>
+            <li>Register student details.</li>
+            <li>Mark attendance using face recognition.</li>
+            <li>Maintain
